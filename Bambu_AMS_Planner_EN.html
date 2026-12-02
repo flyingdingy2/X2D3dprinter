@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Bambu AMS Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#111719;--panel:#1a2225;--line:#364247;--muted:#a9b7ba;--ink:#f2f6f6;--green:#55db9a;--warn:#ffc789;font:15px/1.5 'Segoe UI',system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:980px;margin:0 auto;padding:32px 24px 40px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--green);font-weight:700}h1{font-size:30px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.035em}h2{font-size:19px;margin:0}p{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.tag{font-size:11px;white-space:nowrap;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}button,select{font:inherit;color:var(--ink);background:#273237;border:1px solid #455359;border-radius:8px;padding:9px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--green)}button:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}button.primary{background:var(--green);border-color:var(--green);color:#092417;font-weight:700}button:disabled{opacity:.4;cursor:not-allowed}.drop{border:1.5px dashed #58696f;border-radius:14px;background:#151d20;padding:22px;text-align:center;transition:background .15s,border-color .15s}.drop.over{background:#22392e;border-color:var(--green)}.drop strong{font-size:17px}.drop p{margin:5px 0 14px}.buttons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.message{margin-top:14px;padding:11px 13px;border-radius:8px;background:var(--panel);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.message.error,.message.warning{border-color:#8a6242;color:var(--warn)}.message.good{border-color:#3b6650;color:var(--green)}[hidden]{display:none!important}.section{margin-top:24px}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bar .buttons{justify-content:flex-end}.filename{font-size:14px;font-weight:600;overflow-wrap:anywhere}.meta{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.metric{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:10px 14px;min-width:112px;flex:1}.metric b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.metric span{font-size:12px;color:var(--muted)}.amsgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.ams{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px}.amshead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.slot{text-align:center;min-width:0;overflow-wrap:anywhere}.spool{height:76px;position:relative;border-radius:9px;border:1px solid #536166;background:var(--spool);display:flex;align-items:center;justify-content:center;margin:0 3px 7px}.spool:before,.spool:after{content:'';position:absolute;top:-3px;bottom:-3px;width:6px;background:#566267;border:1px solid #829096;border-radius:3px}.spool:before{left:-4px}.spool:after{right:-4px}.spool .number{background:#131b1ee8;color:#fff;border:1px solid #ffffff40;min-width:28px;border-radius:5px;padding:2px 5px;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}.slot.empty .spool{border:1px dashed #526066;background:transparent}.slot.empty .spool:before,.slot.empty .spool:after{opacity:.25}.slot.empty .number{background:transparent;color:#768489;border:none}.slot .material{font-weight:650;font-size:13px}.slot .shade{font-size:10px;color:var(--muted);font-family:ui-monospace,monospace}.slot .grams{font-size:12px;color:var(--muted);margin-top:4px}.footnote{color:var(--muted);font-size:13px;margin:12px 0 0}.details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0e1416;padding:12px;border-radius:8px;font-size:12px}.guide{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}.guide ol{margin:8px 0;padding-left:21px}.guide li{margin:4px 0}footer{margin-top:24px;color:var(--muted);font-size:11px}a{color:var(--green)}@media(max-width:650px){main{padding:18px 12px}.amsgrid{grid-template-columns:1fr}.tag{display:none}h1{font-size:25px}.spool{height:68px}}@media print{body{background:#fff;color:#111}main{padding:0}.drop,.guide,.buttons,footer,.details,#status{display:none!important}.ams,.metric{background:#fff;border-color:#aaa;break-inside:avoid}.muted,.footnote,.slot .shade,.slot .grams,.metric span{color:#444}.spool{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<header><div><div class="kicker">X2D · Dual AMS · Track Switch</div><h1>Bambu AMS Planner</h1><p class="muted">Optimal filament grouping, before you load the spools.</p></div><span class="tag">v1.0 · Offline</span></header>
+<div id="drop" class="drop"><strong>Drop a sliced .gcode.3mf file here</strong><p class="muted small">Or open a .3mf file containing saved slicing results.</p><div class="buttons"><button class="primary" id="open">Choose file</button><button id="demo">Show Santa example</button></div><input id="file" type="file" accept=".3mf" hidden></div>
+<div id="status" class="message" role="status" aria-live="polite" hidden></div>
+<section id="result" class="section" hidden>
+<div class="bar"><div><div id="filename" class="filename"></div><div class="muted small" id="version"></div></div><label>Plate <select id="plate" aria-label="Select plate"></select></label></div>
+<div id="metrics" class="meta"></div>
+<div class="bar"><h2>Optimal AMS grouping</h2><div class="buttons"><button id="swap">⇄ Swap AMS A/B</button><button id="copy">Copy plan</button></div></div>
+<div id="groups" class="amsgrid"></div>
+<p class="footnote">The two groups can be swapped between AMS A and B. Spool order within each AMS is optional; the illustrated slots are examples only. “Any” means that the slot is not required for this print.</p>
+<p class="footnote">AMS A/B refer to your two physical AMS units, not the labels on the Track Switch inlets. Always check material compatibility and filament mapping in Bambu Studio before sending the print.</p>
+<details class="details"><summary>Technical details</summary><pre id="raw"></pre></details>
+</section>
+<section class="guide"><h2>How to use</h2><ol><li>Slice the desired plate in Bambu Studio with the Track Switch configuration enabled.</li><li>Export the sliced plate as <b>.gcode.3mf</b> (Export plate sliced file).</li><li>Open the file here. Load the spools according to the displayed groups, sync/map the filaments in Bambu Studio, and send the print.</li></ol><p class="muted small">This tool reads Bambu Studio's saved <code>optimal_assignment</code>. It does not calculate a new grouping, read AMS status, or modify any files. No internet connection is required. Use an up-to-date version of Edge or Chrome.</p></section>
+<footer>Unofficial tool · Bambu Studio metadata: Metadata/filament_sequence.json and Metadata/slice_info.config</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const MAX_META=64*1024*1024;
+const textDecoder=new TextDecoder('utf-8');
+let state=null, flipped=false, generation=0;
+const fail=s=>{throw new Error(s)};
+function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function status(text,kind=''){const e=$('status');e.textContent=text;e.className='message '+kind;e.hidden=!text;}
+function positiveInt(v){return Number.isSafeInteger(v)&&v>0;}
+function numeric(v){if(v===null||v===undefined||String(v).trim()==='')return null;const n=Number(v);return Number.isFinite(n)&&n>=0?n:null;}
+function fmt(v,dec=2){return new Intl.NumberFormat('en-US',{maximumFractionDigits:dec}).format(v);}
+function duration(v){const n=Math.round(v/60);return `${Math.floor(n/60)} h ${n%60} min`;}
+function hexColor(v){return typeof v==='string'&&/^#?[0-9a-f]{6}([0-9a-f]{2})?$/i.test(v)?'#'+v.replace(/^#/,'').slice(0,6).toUpperCase():null;}
+function parseJSON(s,label){try{return JSON.parse(s.replace(/^\uFEFF/,''));}catch{fail(label+' does not contain valid JSON.');}}
+// Read the central directory instead of scanning compressed data for local headers.
+// Only the requested metadata is decompressed. Standard ZIP and ZIP64 central directories.
+async function readRange(file,start,len){if(!Number.isSafeInteger(start)||!Number.isSafeInteger(len)||start<0||len<0||start+len>file.size)fail('Invalid ZIP offsets.');return new DataView(await file.slice(start,start+len).arrayBuffer());}
+function u64(v,o){const n=Number(v.getBigUint64(o,true));if(!Number.isSafeInteger(n))fail('The ZIP file is too large.');return n;}
+async function zipDirectory(file){
+ const tailStart=Math.max(0,file.size-65557), tail=await readRange(file,tailStart,file.size-tailStart);let e=-1;
+ for(let i=tail.byteLength-22;i>=0;i--){if(tail.getUint32(i,true)===0x06054b50&&i+22+tail.getUint16(i+20,true)===tail.byteLength){e=i;break;}}
+ if(e<0)fail('This is not a readable 3MF/ZIP file.');
+ let count=tail.getUint16(e+10,true), size=tail.getUint32(e+12,true), off=tail.getUint32(e+16,true);
+ if(tail.getUint16(e+4,true)!==0||tail.getUint16(e+6,true)!==0)fail('Multi-part ZIP archives are not supported.');
+ if(count===65535||size===0xffffffff||off===0xffffffff){const loc=await readRange(file,tailStart+e-20,20);if(loc.getUint32(0,true)!==0x07064b50)fail('Missing ZIP64 locator.');const z=await readRange(file,u64(loc,8),56);if(z.getUint32(0,true)!==0x06064b50||z.getUint32(16,true)||z.getUint32(20,true))fail('Invalid ZIP64 directory.');count=u64(z,32);size=u64(z,40);off=u64(z,48);}
+ if(size>MAX_META||count>200000)fail('The ZIP directory is unusually large.');
+ const d=await readRange(file,off,size), entries=new Map();let p=0;
+ for(let j=0;j<count;j++){
+  if(p+46>d.byteLength||d.getUint32(p,true)!==0x02014b50)fail('Corrupt ZIP directory.');
+  const nameLen=d.getUint16(p+28,true),extraLen=d.getUint16(p+30,true),commentLen=d.getUint16(p+32,true),end=p+46+nameLen+extraLen+commentLen;
+  if(end>d.byteLength)fail('Truncated ZIP directory.');
+  const name=textDecoder.decode(new Uint8Array(d.buffer,p+46,nameLen)).replaceAll('\\','/').replace(/^\/+/, '').toLowerCase();
+  let compressed=d.getUint32(p+20,true),uncompressed=d.getUint32(p+24,true),local=d.getUint32(p+42,true);
+  if(compressed===0xffffffff||uncompressed===0xffffffff||local===0xffffffff){let q=p+46+nameLen, found=false;while(q+4<=p+46+nameLen+extraLen){const t=d.getUint16(q,true),l=d.getUint16(q+2,true);q+=4;if(q+l>p+46+nameLen+extraLen)fail('Invalid ZIP64 extra field.');if(t===1){let k=q;const next=()=>{if(k+8>q+l)fail('Invalid ZIP64 size.');const n=u64(d,k);k+=8;return n;};if(uncompressed===0xffffffff)uncompressed=next();if(compressed===0xffffffff)compressed=next();if(local===0xffffffff)local=next();found=true;break;}q+=l;}if(!found)fail('Missing ZIP64 size.');}
+  if(entries.has(name)&&name.startsWith('metadata/'))fail('Duplicate metadata files in the ZIP archive.');
+  entries.set(name,{compressed,uncompressed,local,method:d.getUint16(p+10,true),flags:d.getUint16(p+8,true)});p=end;
+ }
+ return entries;
+}
+async function extract(file,entries,name,optional=false){
+ const entry=entries.get(name.toLowerCase());if(!entry){if(optional)return null;fail('Missing '+name+'. Export a sliced plate with Track Switch enabled.');}
+ if(entry.uncompressed>MAX_META||entry.compressed>MAX_META)fail('The metadata file is unusually large.');
+ if(entry.flags&1)fail('Encrypted ZIP archives are not supported.');
+ const head=await readRange(file,entry.local,30);if(head.getUint32(0,true)!==0x04034b50)fail('Corrupt local ZIP header.');
+ const start=entry.local+30+head.getUint16(26,true)+head.getUint16(28,true);if(start+entry.compressed>file.size)fail('Truncated metadata file.');
+ const blob=file.slice(start,start+entry.compressed);let out;
+ if(entry.method===0){out=new Uint8Array(await blob.arrayBuffer());}else if(entry.method===8){
+  let stream;try{stream=blob.stream().pipeThrough(new DecompressionStream('deflate-raw'));}catch{fail('Your browser does not support ZIP decompression. Open this tool in an up-to-date version of Edge or Chrome.');}
+  const reader=stream.getReader(),chunks=[];let total=0;try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>MAX_META||total>entry.uncompressed){await reader.cancel();fail('Invalid decompressed size.');}chunks.push(value);}}finally{reader.releaseLock();}out=new Uint8Array(total);let at=0;for(const c of chunks){out.set(c,at);at+=c.byteLength;}
+ }else fail('Unsupported ZIP compression method: '+entry.method);
+ if(out.byteLength!==entry.uncompressed)fail('Metadata file size mismatch.');return textDecoder.decode(out);
+}
+function readSlice(xml){
+ const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))fail('slice_info.config contains invalid XML.');
+ const version=doc.querySelector('header_item[key="X-BBL-Client-Version"], item[key="X-BBL-Client-Version"]')?.getAttribute('value')||Array.from(doc.querySelectorAll('[key="X-BBL-Client-Version"]'))[0]?.getAttribute('value')||'';
+ const plates=new Map();for(const p of doc.querySelectorAll('plate')){
+  const attrs=new Map(Array.from(p.children).filter(e=>e.localName==='metadata').map(e=>[e.getAttribute('key'),e.getAttribute('value')]));
+  const id=Number(attrs.get('index'));if(!positiveInt(id))continue;if(plates.has(id))fail('Duplicate plate ID in slice_info.config.');
+  const filaments=new Map();for(const f of Array.from(p.children).filter(e=>e.localName==='filament')){
+   const id=Number(f.getAttribute('id'));if(!positiveInt(id))fail('Invalid filament ID in slice_info.config.');if(filaments.has(id))fail('Duplicate filament ID on plate '+attrs.get('index')+'.');
+   filaments.set(id,{id,color:hexColor(f.getAttribute('color')),type:f.getAttribute('type')||'Unknown type',grams:numeric(f.getAttribute('used_g')),directlyUsed:f.getAttribute('directly_used')});
+  }
+  plates.set(id,{id,filaments,time:numeric(attrs.get('prediction')),weight:numeric(attrs.get('weight')),printer:attrs.get('printer_model_id')||'',mixed:Array.from(p.children).some(e=>e.localName==='mixed_filament')});
+ }return {plates,version};
+}
+function makePlan(seq,plate){
+ if(!seq||typeof seq!=='object')fail('Missing sequence for this plate.');const a=seq.optimal_assignment;
+ if(!Array.isArray(a)||!a.length)fail('No optimal_assignment in this slicing result. Check that Track Switch is enabled, Filament-Saving Mode is selected, and the plate has been sliced.');
+ if(plate.mixed)fail('This plate uses virtual/mixed filaments. v1.0 cannot reliably interpret these.');
+ const sequence=seq.filament_sequence??seq.sequence;if(!Array.isArray(sequence)||sequence.some(i=>!positiveInt(i)))fail('Invalid or missing filament_sequence.');
+ // The XML stores only physical sliced filament records, and the sequence is 1-based.
+ // Keep sparse project indices intact; never filter or compact the assignment array.
+ const ids=new Set(plate.filaments.keys());for(const i of sequence){if(!ids.has(i))fail('Filament #'+i+' is in the sequence but missing from the plate metadata. Cannot verify the grouping.');}
+ if(!ids.size)fail('No used filaments in the plate metadata.');
+ if(ids.size>8)fail('The plate uses more than eight filaments. v1.0 is designed for two AMS 2 Pro units (4+4 slots).');
+ const groups=new Map();for(const id of [...ids].sort((x,y)=>x-y)){
+  const group=a[id-1];if(!Number.isSafeInteger(group)||group<0)fail('Missing valid AMS group for filament #'+id+'. Cannot display a complete plan.');
+  if(!groups.has(group))groups.set(group,[]);groups.get(group).push(plate.filaments.get(id));
+ }
+ if(groups.size>2)fail('The slicer calculated more than two AMS groups. This configuration is not supported.');
+ const g=[...groups.entries()].sort((x,y)=>x[0]-y[0]);if(g.some(([_,items])=>items.length>4))fail('An optimal group has more than four filaments. It cannot fit in a single AMS 2 Pro.');
+ if(g.length===1)g.push([null,[]]);return {groups:g,assignment:a,sequence};
+}
+function combine(sequenceData,slice){
+ if(!sequenceData||typeof sequenceData!=='object'||Array.isArray(sequenceData))fail('Unknown filament_sequence.json format.');
+ const found=Object.keys(sequenceData).filter(k=>/^plate_[1-9]\d*$/.test(k)).map(k=>({id:Number(k.slice(6)),data:sequenceData[k]}));
+ if(!found.length)fail('No plate sequences found.');if(!slice.plates.size)fail('No sliced plates in slice_info.config.');
+ const entries=[];for(const [id,plate] of [...slice.plates.entries()].sort((a,b)=>a[0]-b[0])){
+  const match=found.find(x=>x.id===id);let data=match?.data, warning='';
+  if(!data&&slice.plates.size===1&&found.length===1){data=found[0].data;warning='The export uses a different internal plate number for the sequence. Matched the only plate to the only sequence and checked the filament IDs.';}
+  let plan=null,error='';try{plan=makePlan(data,plate);}catch(e){error=e.message;}
+  entries.push({plate,plan,error,warning});
+ }return entries;
+}
+async function loadFile(file){
+ const token=++generation;state=null;flipped=false;$('result').hidden=true;status('Reading '+file.name+' …');
+ try{const entries=await zipDirectory(file);const seq=parseJSON(await extract(file,entries,'Metadata/filament_sequence.json'),'filament_sequence.json');const xml=await extract(file,entries,'Metadata/slice_info.config');const slice=readSlice(xml);const plans=combine(seq,slice);if(token!==generation)return;state={name:file.name,version:slice.version,entries:plans,demo:false};initResult();}
+ catch(e){if(token===generation)status(e instanceof Error?e.message:String(e),'error');}
+}
+function initResult(){
+ $('filename').textContent=state.name;$('version').textContent=state.demo?'Simulated test data – not an export from the printer':state.version?'Bambu Studio '+state.version:'Bambu Studio version not specified';
+ $('plate').replaceChildren();for(let i=0;i<state.entries.length;i++){const x=state.entries[i];const opt=node('option','',String(x.plate.id)+(x.error?' (no plan)':''));opt.value=String(i);$('plate').append(opt);}
+ const valid=state.entries.findIndex(x=>x.plan);$('plate').value=String(Math.max(0,valid));$('result').hidden=false;render();
+}
+function active(){return state?.entries[Number($('plate').value)];}
+function groupsNow(plan){return flipped?[plan.groups[1],plan.groups[0]]:plan.groups;}
+function metric(label,value){const e=node('div','metric');e.append(node('b','',value),node('span','',label));return e;}
+function render(){
+ const x=active();if(!x)return;const {plate,plan}=x;$('metrics').replaceChildren();$('groups').replaceChildren();$('raw').textContent='';$('swap').disabled=$('copy').disabled=!plan;
+ $('metrics').append(metric('Filaments',String(plate.filaments.size)));if(plate.time!==null)$('metrics').append(metric('Sliced time estimate',duration(plate.time)));if(plate.weight!==null)$('metrics').append(metric('Sliced weight',fmt(plate.weight)+' g'));if(plate.printer)$('metrics').append(metric('Printer ID',plate.printer));
+ if(!plan){status(x.error,'error');return;}
+ status(state.demo?'Example based on the observed Santa grouping. This is synthetic test data.':x.warning||'Bambu Studio’s saved optimal grouping has been loaded. No AMS sync required.',state.demo||x.warning?'warning':'good');
+ for(const [i,[group,items]] of groupsNow(plan).entries()){
+  const panel=node('article','ams'),head=node('div','amshead');head.append(node('h2','',`AMS ${i===0?'A':'B'}`),node('span','muted small',`${items.length} / 4 spools`));panel.append(head);const slots=node('div','slots');
+  for(let n=0;n<4;n++){const f=items[n],slot=node('div','slot'+(f?'':' empty')),spool=node('div','spool');if(f){spool.style.setProperty('--spool',f.color||'#566267');spool.setAttribute('aria-label',f.color||'Unknown color');}spool.append(node('span','number',f?'#'+f.id:'–'));slot.append(spool,node('div','material',f?f.type:'Any'));if(f){slot.append(node('div','shade',f.color||'Unknown color'));if(f.grams!==null)slot.append(node('div','grams',fmt(f.grams)+' g'));}slots.append(slot);}
+  panel.append(slots);$('groups').append(panel);
+ }
+ $('raw').textContent=JSON.stringify({plate:plate.id,optimal_assignment:plan.assignment,used_filament_ids:[...plate.filaments.keys()],group_to_physical_AMS:groupsNow(plan).map(([group,items],i)=>({ams:i?'B':'A',group,filaments:items.map(f=>f.id)})),sequence_length:plan.sequence.length},null,2);
+}
+function showDemo(){
+ ++generation;flipped=false;
+ const xml='<config><plate><metadata key="index" value="3"/><metadata key="prediction" value="5040"/><metadata key="weight" value="15.26"/><filament id="1" type="PLA" color="#D52C28" used_g="4.90"/><filament id="2" type="PLA" color="#FFFFFF" used_g="6.06"/><filament id="6" type="PLA" color="#222222" used_g="2.80"/><filament id="7" type="PLA" color="#E8C6A1" used_g="1.50"/></plate></config>';
+ const s=readSlice(xml),seq={plate_3:{filament_sequence:[1,2,1,2,6,1,7,2],optimal_assignment:[1,-1,-1,-1,-1,1,1]}};seq.plate_3.optimal_assignment[1]=0;state={name:'Santa – example',version:'',entries:combine(seq,s),demo:true};initResult();
+}
+$('open').addEventListener('click',()=>$('file').click());$('file').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(file)loadFile(file);});$('demo').addEventListener('click',showDemo);$('plate').addEventListener('change',()=>{flipped=false;render();});$('swap').addEventListener('click',()=>{flipped=!flipped;render();});
+$('copy').addEventListener('click',async()=>{const x=active();if(!x?.plan)return;const text=[state.name,`Plate ${x.plate.id}`,...groupsNow(x.plan).map(([_,items],i)=>`AMS ${i?'B':'A'}: ${items.length?items.map(f=>`#${f.id} ${f.type} ${f.color||'unknown color'}`).join(', '):'No required spools'}`),'Spool order within each AMS is optional.',state.demo?'Synthetic example.':''].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(text);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy plan',1600);}catch{window.prompt('Copy the plan manually:',text);}});
+const drop=$('drop');for(const event of ['dragenter','dragover'])drop.addEventListener(event,e=>{e.preventDefault();drop.classList.add('over');});drop.addEventListener('dragleave',()=>drop.classList.remove('over'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');if(e.dataTransfer.files.length)loadFile(e.dataTransfer.files[0]);});window.addEventListener('dragover',e=>e.preventDefault());window.addEventListener('drop',e=>e.preventDefault());
+</script>
+</body></html>
